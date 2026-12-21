@@ -27,7 +27,7 @@ public final class ArtifactSmoke {
 
     public static void main(String[] args) throws Exception {
         JsoncMapper mapper = new JsoncMapper();
-        require("2.22.4".equals(mapper.version().toString()), "Wrong databind version: " + mapper.version());
+        require("2.23.1".equals(mapper.version().toString()), "Wrong databind version: " + mapper.version());
         require(JsoncMapper.class.getProtectionDomain().getCodeSource().getLocation().toString().endsWith(args[0]),
                 "JsoncMapper was not loaded from the expected artifact");
         Map<String, Integer> value = mapper.readValue("{/*comment*/\"number\":7}",
