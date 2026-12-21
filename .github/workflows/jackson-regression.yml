@@ -1,4 +1,4 @@
-name: Jackson 2.22.4 Regression
+name: Jackson 2.23.1 Regression
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Build and run complete suite on 2.22.4
+      - name: Build and run complete suite on 2.23.1
         run: ./gradlew clean build --no-daemon
       - name: Preserve green results
         run: cp -r lib/build/test-results green-test-results
@@ -60,7 +60,7 @@ jobs:
       - name: Preserve baseline results
         if: always()
         run: cp -r lib/build/test-results baseline-test-results
-      - name: Restore 2.22.4 and stage published dependencies
+      - name: Restore 2.23.1 and stage published dependencies
         run: |
           cat > "$RUNNER_TEMP/stage.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
@@ -83,14 +83,14 @@ jobs:
           pom = ET.parse('lib/build/publications/maven/pom-default.xml')
           deps = pom.findall('.//m:dependencies/m:dependency', ns)
           dep = next(d for d in deps if d.findtext('m:artifactId', namespaces=ns) == 'jackson-databind')
-          assert dep.findtext('m:version', namespaces=ns) == '2.22.4'
+          assert dep.findtext('m:version', namespaces=ns) == '2.23.1'
           assert dep.findtext('m:scope', namespaces=ns) == 'compile'
           metadata = json.load(open('lib/build/publications/maven/module.json'))
           for name in ('apiElements', 'runtimeElements'):
               variant = next(v for v in metadata['variants'] if v['name'] == name)
               dependency = next(d for d in variant['dependencies'] if d['module'] == 'jackson-databind')
-              assert dependency['version']['requires'] == '2.22.4', dependency
-          print('POM and Gradle API/runtime metadata declare databind 2.22.4')
+              assert dependency['version']['requires'] == '2.23.1', dependency
+          print('POM and Gradle API/runtime metadata declare databind 2.23.1')
           PY
       - name: Compile Java 8 artifact probe
         run: |
