@@ -22,7 +22,6 @@
     "automerge": false
   },
   "vulnerabilityAlerts": {
-    "enabled": true,
     "schedule": [
       "at any time"
     ],
