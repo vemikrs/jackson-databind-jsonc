@@ -2,5 +2,104 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "timezone": "Asia/Tokyo",
+  "schedule": [
+    "* * * * 1"
+  ],
+  "updateNotScheduled": false,
+  "rebaseWhen": "conflicted",
+  "prConcurrentLimit": 2,
+  "branchConcurrentLimit": 2,
+  "prHourlyLimit": 1,
+  "automerge": false,
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "schedule": [
+      "* * * * 1"
+    ],
+    "updateNotScheduled": false,
+    "automerge": false
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [
+      "at any time"
+    ],
+    "updateNotScheduled": true,
+    "rebaseWhen": "auto",
+    "prConcurrentLimit": 0,
+    "branchConcurrentLimit": 0,
+    "minimumReleaseAge": null,
+    "dependencyDashboardApproval": false,
+    "prCreation": "immediate",
+    "groupName": null,
+    "automerge": false,
+    "platformAutomerge": false
+  },
+  "separateMinorPatch": false,
+  "packageRules": [
+    {
+      "description": "Group ungrouped npm minor/patch updates; keep earlier and repository-specific groups intact.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchJsonata": [
+        "($not($exists(isVulnerabilityAlert)) or isVulnerabilityAlert = false) and ($not($exists(groupName)) or groupName = null)"
+      ],
+      "groupName": "npm minor & patch"
+    },
+    {
+      "description": "Group ungrouped Gradle minor/patch updates.",
+      "matchManagers": [
+        "gradle",
+        "gradle-wrapper"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchJsonata": [
+        "($not($exists(isVulnerabilityAlert)) or isVulnerabilityAlert = false) and ($not($exists(groupName)) or groupName = null)"
+      ],
+      "groupName": "Gradle minor & patch"
+    },
+    {
+      "description": "Group ungrouped GitHub Actions minor/patch updates.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchJsonata": [
+        "($not($exists(isVulnerabilityAlert)) or isVulnerabilityAlert = false) and ($not($exists(groupName)) or groupName = null)"
+      ],
+      "groupName": "GitHub Actions minor & patch"
+    },
+    {
+      "description": "Fallback group for remaining ungrouped minor/patch updates.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchJsonata": [
+        "($not($exists(isVulnerabilityAlert)) or isVulnerabilityAlert = false) and ($not($exists(groupName)) or groupName = null)"
+      ],
+      "groupName": "minor & patch"
+    },
+    {
+      "description": "Disable automerge even when older presets set it inside package rules.",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
+    }
   ]
 }
