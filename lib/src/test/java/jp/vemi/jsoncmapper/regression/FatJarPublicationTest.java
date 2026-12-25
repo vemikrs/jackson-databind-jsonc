@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class FatJarPublicationTest {
     @Test
-    void publishesMainJarAndAllClassifier() {
-        assertEquals(".jar,all.jar", System.getProperty("fatJarPublicationArtifacts"));
+    void publishesMainJarAndAllSourcesAndJavadocClassifiers() {
+        assertEquals(".jar,all.jar,javadoc.jar,sources.jar", System.getProperty("fatJarPublicationArtifacts"));
     }
 
     @Test

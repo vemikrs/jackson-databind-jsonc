@@ -290,6 +290,24 @@ publishing {
             artifact(tasks.named("fatJar")) {
                 classifier = "all"
             }
+            afterEvaluate {
+                val documentationJars = mapOf(
+                    "sources" to tasks.named<AbstractArchiveTask>("sourcesJar"),
+                    "javadoc" to tasks.named<AbstractArchiveTask>("plainJavadocJar"),
+                )
+                val documentationDir = layout.buildDirectory.dir("fatJarDocumentation")
+                val stageDocumentation = tasks.register<Sync>("stageFatJarDocumentation") {
+                    from(documentationJars.values)
+                    into(documentationDir)
+                }
+                documentationJars.forEach { (classifier, jar) ->
+                    val archive = documentationDir.zip(jar.flatMap { it.archiveFileName }) { dir, name -> dir.file(name) }
+                    artifact(archive) {
+                        this.classifier = classifier
+                        builtBy(stageDocumentation)
+                    }
+                }
+            }
             artifactId = "jackson-databind-jsonc-all"
             
             pom {
