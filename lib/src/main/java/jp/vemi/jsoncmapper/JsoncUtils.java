@@ -102,8 +102,6 @@ public class JsoncUtils {
      */
     private static boolean isTrailingCommaWithComments(String jsonc, int commaIndex) {
         int length = jsonc.length();
-        boolean inString = false;
-        boolean escaped = false;
         boolean inBlockComment = false;
         boolean inLineComment = false;
         
@@ -114,33 +112,16 @@ public class JsoncUtils {
             
             // Track state from current position forward
             if (!inBlockComment && !inLineComment) {
-                if (!inString) {
-                    if (current == '"') {
-                        inString = true;
-                    } else if (current == '/' && next == '*') {
-                        inBlockComment = true;
-                        i++; // Skip the '*'
-                        continue;
-                    } else if (current == '/' && next == '/') {
-                        inLineComment = true;
-                        i++; // Skip the second '/'
-                        continue;
-                    } else if (current == '}' || current == ']') {
-                        // Found closing bracket after comma - this is a trailing comma
-                        return true;
-                    } else if (!Character.isWhitespace(current)) {
-                        // Found non-whitespace character that's not a closing bracket
-                        return false;
-                    }
-                } else {
-                    // Inside string
-                    if (escaped) {
-                        escaped = false;
-                    } else if (current == '\\') {
-                        escaped = true;
-                    } else if (current == '"') {
-                        inString = false;
-                    }
+                if (current == '/' && next == '*') {
+                    inBlockComment = true;
+                    i++; // Skip the '*'
+                    continue;
+                } else if (current == '/' && next == '/') {
+                    inLineComment = true;
+                    i++; // Skip the second '/'
+                    continue;
+                } else if (!Character.isWhitespace(current)) {
+                    return current == '}' || current == ']';
                 }
             } else if (inBlockComment) {
                 if (current == '*' && next == '/') {

@@ -576,6 +576,67 @@ public class JsoncMapperTest {
     }
 
     @Test
+    public void testStringArraySeparatorsWithTrailingCommasEnabled() throws Exception {
+        JsoncMapper mapper = new JsoncMapper.Builder()
+                .allowTrailingCommas(true)
+                .build();
+
+        JsonNode result = mapper.readTree("[\"a\",\"b\"]");
+        assertEquals(2, result.size());
+        assertEquals("a", result.get(0).asText());
+        assertEquals("b", result.get(1).asText());
+    }
+
+    @Test
+    public void testStringArraySeparatorsWithCommentsAndEscapes() throws Exception {
+        JsoncMapper mapper = new JsoncMapper.Builder()
+                .allowTrailingCommas(true)
+                .build();
+
+        JsonNode result = mapper.readTree("[\"first\", /* separator */ \"second\", // separator\n\"escaped \\\"quote\\\", ] }\" ]");
+        assertEquals(3, result.size());
+        assertEquals("first", result.get(0).asText());
+        assertEquals("second", result.get(1).asText());
+        assertEquals("escaped \"quote\", ] }", result.get(2).asText());
+    }
+
+    @Test
+    public void testStringArrayWithActualTrailingComma() throws Exception {
+        JsoncMapper mapper = new JsoncMapper.Builder()
+                .allowTrailingCommas(true)
+                .build();
+
+        JsonNode result = mapper.readTree("[\"a\",\"b\",]");
+        assertEquals(2, result.size());
+        assertEquals("a", result.get(0).asText());
+        assertEquals("b", result.get(1).asText());
+    }
+
+    @Test
+    public void testStringObjectValuesWithTrailingCommasEnabled() throws Exception {
+        JsoncMapper mapper = new JsoncMapper.Builder()
+                .allowTrailingCommas(true)
+                .build();
+
+        JsonNode result = mapper.readTree("{\"first\":\"a\",\"second\":\"b\"}");
+        assertEquals(2, result.size());
+        assertEquals("a", result.get("first").asText());
+        assertEquals("b", result.get("second").asText());
+    }
+
+    @Test
+    public void testEmptyAndInvalidArraysWithTrailingCommasEnabled() throws Exception {
+        JsoncMapper mapper = new JsoncMapper.Builder()
+                .allowTrailingCommas(true)
+                .build();
+
+        JsonNode result = mapper.readTree("[]");
+        assertTrue(result.isArray());
+        assertEquals(0, result.size());
+        assertThrows(JsonProcessingException.class, () -> mapper.readTree("[\"a\" \"b\"]"));
+    }
+
+    @Test
     public void testTrailingCommasWithComments() throws Exception {
         JsoncMapper mapper = new JsoncMapper.Builder()
                 .allowTrailingCommas(true)
