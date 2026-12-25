@@ -152,14 +152,14 @@ JsoncMapper mapper = new JsoncMapper.Builder()
 ## 配布形式
 
 ### Slim JAR（推奨）
-- ファイル: `jackson-databind-jsonc-<version>.jar`（~5KB）
+- ファイル: `jackson-databind-jsonc-<version>.jar`（~11 KB）
 - 用途: モダンな Jackson 環境、Maven/Gradle プロジェクト
 - 依存関係: `jackson-databind` を `api` スコープで推移的に提供（ビルド時は 2.22.0、実行時は 2.20.0 以上と互換）。Maven/Gradle が自動解決するため、利用側で個別追加は不要
 - Maven: `jp.vemi:jackson-databind-jsonc:<version>`
 - Gradle: `implementation("jp.vemi:jackson-databind-jsonc:<version>")`
 
 ### All-in-One JAR（エンタープライズ）
-- ファイル: `jackson-databind-jsonc-<version>-all.jar`（~7.8MB）
+- ファイル: `jackson-databind-jsonc-<version>-all.jar`（~2.3 MB）
 - 用途: エンタープライズ/レガシー環境、依存関係競合回避
 - 依存関係: 自己完結（Jackson 同梱）
 - Maven: `jp.vemi:jackson-databind-jsonc-all:<version>`

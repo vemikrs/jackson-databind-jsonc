@@ -284,10 +284,16 @@ signing {
 publishing {
     publications {
         create<MavenPublication>("fatJar") {
-            artifact(tasks.named("fatJar").get())
+            artifact(tasks.named("fatJar")) {
+                classifier = ""
+            }
+            artifact(tasks.named("fatJar")) {
+                classifier = "all"
+            }
             artifactId = "jackson-databind-jsonc-all"
             
             pom {
+                withXml { asNode().appendNode("packaging", "jar") }
                 name.set("Jackson Databind JSONC (All-in-One)")
                 description.set("JSONC (JSON with Comments) support for Jackson - All-in-One JAR with dependencies")
                 url.set("https://github.com/vemikrs/jackson-databind-jsonc")
@@ -314,4 +320,14 @@ publishing {
             }
         }
     }
+}
+
+tasks.named<Test>("test") {
+    val fatJarPom = tasks.named<GenerateMavenPom>("generatePomFileForFatJarPublication")
+    val fatJarPublication = publishing.publications.named<MavenPublication>("fatJar")
+    inputs.file(fatJarPom.map { it.destination })
+    systemProperty("fatJarPublicationPom", fatJarPom.get().destination)
+    systemProperty("fatJarPublicationArtifacts", fatJarPublication.get().artifacts
+        .map { "${it.classifier.orEmpty()}.${it.extension}" }
+        .sorted().joinToString(","))
 }
